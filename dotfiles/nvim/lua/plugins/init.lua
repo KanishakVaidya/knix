@@ -1,5 +1,6 @@
-require("plugins.telescope")
+-- require("plugins.telescope")
 require("plugins.blink")
-require("plugins.treesitter")
+-- require("plugins.treesitter")
+require("plugins.fzf")
 require("plugins.lspsaga")
 require("plugins.autopairs")
