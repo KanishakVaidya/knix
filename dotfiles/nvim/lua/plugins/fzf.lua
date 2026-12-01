@@ -1,5 +1,6 @@
 vim.pack.add({
-  { src = "https://github.com/ibhagwan/fzf-lua" },
+  "https://github.com/ibhagwan/fzf-lua",
+  "https://github.com/otavioschwanck/fzf-lua-explorer.nvim"
 })
 
 
@@ -13,15 +14,20 @@ require('fzf-lua').setup({
   }
 })
 
+require('fzf-lua-explorer').setup({
+  show_icons = true,
+  create_file_from_input = true,
+})
+
 -- Top-level Doom shortcuts
 vim.keymap.set('n', '<leader><leader>', FzfLua.builtin, { desc = '[S]earch [C]ommands' })
--- vim.keymap.set("n", "<leader>.", "<cmd>Telescope file_browser path=%:p:h select_buffer=true<cr>", { desc = "Browse files from here" })
+vim.keymap.set("n", "<leader>.", function() require('fzf-lua-explorer').explorer({ cwd = vim.fn.expand("%:p:h") }) end, { desc = "Browse files from here" })
 vim.keymap.set("n", "<leader>,", FzfLua.buffers, { desc = "Switch buffer" })
 vim.keymap.set("n", "<leader>/", FzfLua.live_grep, { desc = "Search project (ripgrep)" })
 -- vim.keymap.add("n", "<leader>u", "<cmd>UndotreeToggle<cr>", desc = "Undo tree")
 
 -- [f] File
-vim.keymap.set('n', '<leader>ff', FzfLua.files, { desc = 'find files' })
+vim.keymap.set('n', '<leader>ff', function() require('fzf-lua-explorer').explorer({ cwd = vim.fn.expand("%:p:h") }) end, { desc = 'find files' })
 vim.keymap.set('n', '<leader>fr', FzfLua.oldfiles, { desc = 'recent files' })
 vim.keymap.set( 'n', '<leader>fp', function() FzfLua.files({ cwd = vim.fn.expand("~/.config/nvim")}) end, { desc = "Open private config" })
 vim.keymap.set('n', '<leader>fR', ":saveas ", { desc = "Rename/copy file" })
@@ -29,6 +35,8 @@ vim.keymap.set('n', '<leader>fD', function()
   os.remove(vim.fn.expand("%")); vim.cmd("bdelete!") 
 end, { desc = "Delete this file" })
 
+-- [b] Buffer
+vim.keymap.set('n', '<leader>bb', FzfLua.buffers, { desc = "Switch buffer" })
 
 -- [g] Git (Magit style)
 -- vim.keymap.set('n', "<leader>gg", ":Neogit<cr>", desc = "Neogit status (Magit)" },

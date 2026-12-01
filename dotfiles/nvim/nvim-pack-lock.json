@@ -13,6 +13,10 @@
       "rev": "a3b5e6bebcc604d0286fffa1c4eb05b066a2a198",
       "src": "https://github.com/ibhagwan/fzf-lua"
     },
+    "fzf-lua-explorer.nvim": {
+      "rev": "d57b8f5a3abc341c986e0d045f08c585ab544244",
+      "src": "https://github.com/otavioschwanck/fzf-lua-explorer.nvim"
+    },
     "indentmini.nvim": {
       "rev": "38572ce5a7a064a5deb89d6d861b7c40fc929ab1",
       "src": "https://github.com/nvimdev/indentmini.nvim"
