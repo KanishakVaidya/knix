@@ -7,7 +7,7 @@ vim.pack.add({
 
 
 -- Colorsscheme
-vim.cmd.colorscheme("codedark")
+vim.cmd.colorscheme("vibrantink")
 -- vim.api.nvim_set_hl(0, 'Normal', { bg = "none" })
 vim.g.showmode = false
 
