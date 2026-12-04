@@ -31,7 +31,7 @@ vim.keymap.set('n', '<C-up>', '<C-W>+', { desc = 'Resize window up' })
 -- [b] Buffers
 vim.keymap.set('n', '<leader>bn', ':bnext<cr>', { desc = 'Move to next buffer' })
 vim.keymap.set('n', '<leader>bp', ':bprev<cr>', { desc = 'Move to previous buffer' })
-vim.keymap.set('n', '<leader>bk', ':bdelete<cr>', { desc = 'Kill this buffer' })
+vim.keymap.set('n', '<leader>bk', ':bn|bd#<cr>', { desc = 'Kill this buffer' })
 vim.keymap.set("n", "<leader>`", ":b#<cr>", { desc = "Switch to last buffer" })
 
 
@@ -55,6 +55,7 @@ vim.keymap.set("n",  "<leader>w=", "<C-w>=", { desc = "Balance windows" })
 -- vim.keymap.set("n", "<leader>o-", "<cmd>Oil<cr>", desc = "Open dired (Oil)")
 -- vim.keymap.set("n", "<leader>ot", "<cmd>ToggleTerm direction=horizontal<cr>", desc = "Open terminal popup")
 -- vim.keymap.set("n", "<leader>oT", "<cmd>ToggleTerm direction=float<cr>", desc = "Open fullscreen terminal")
+vim.keymap.set("n", "<leader>ot", "<cmd>term<cr>", { desc = "Open terminal" })
 vim.keymap.set("n", "<leader>od", function()
   local current = vim.diagnostic.config().virtual_lines
 
@@ -63,6 +64,18 @@ vim.keymap.set("n", "<leader>od", function()
   })
 end, { desc = "Toggle showing diagnostics on virtual lines" }
 )
+
+-- [t] tabs
+-- Leader + t prefix for tab management (mirroring SPC TAB)
+vim.keymap.set("n", "<leader>tc", ":tabnew<CR>", { desc = "Create tab" })
+vim.keymap.set("n", "<leader>tx", ":tabclose<CR>", { desc = "Close Tab" })
+vim.keymap.set("n", "<leader>tn", ":tabnext<CR>", { desc = "Next Tab" })
+vim.keymap.set("n", "<leader>tp", ":tabprevious<CR>", { desc = "Previous Tab" })
+vim.keymap.set("n", "<leader>to", ":tabonly<CR>", { desc = "Close Other Tabs" })
+
+-- Direct shortcuts for quick navigation
+vim.keymap.set("n", "gt", ":tabnext<CR>", { desc = "Next Tab" })
+vim.keymap.set("n", "gT", ":tabprevious<CR>", { desc = "Previous Tab" })   
 
 
 -- Center cursor when scrolling half-pages
@@ -103,19 +116,19 @@ vim.api.nvim_create_autocmd("FileType", {
 --------------------
 
 -- Open terminal in horizontal split
-vim.keymap.set("n", "<leader>ts", function()
-  vim.cmd("botright split")
-  vim.cmd("resize 15")
-  vim.cmd("terminal")
-  vim.cmd("startinsert")
-end, { desc = "Open terminal below" })
-
--- Open terminal in vertical split
-vim.keymap.set("n", "<leader>tv", function()
-  vim.cmd("botright vsplit")
-  vim.cmd("terminal")
-  vim.cmd("startinsert")
-end, { desc = "Open terminal right" })
+-- vim.keymap.set("n", "<leader>ts", function()
+--   vim.cmd("botright split")
+--   vim.cmd("resize 15")
+--   vim.cmd("terminal")
+--   vim.cmd("startinsert")
+-- end, { desc = "Open terminal below" })
+-- 
+-- -- Open terminal in vertical split
+-- vim.keymap.set("n", "<leader>tv", function()
+--   vim.cmd("botright vsplit")
+--   vim.cmd("terminal")
+--   vim.cmd("startinsert")
+-- end, { desc = "Open terminal right" })
 
 -- Navigate windows directly from terminal mode
 vim.keymap.set("t", "<C-w>h", "<C-\\><C-n><C-w>h")
@@ -125,6 +138,10 @@ vim.keymap.set("t", "<C-w>l", "<C-\\><C-n><C-w>l")
 
 -- Terminal mode: close terminal window
 vim.keymap.set("t", "<C-q>", "<C-\\><C-n><cmd>close<CR>", {
+  desc = "Close terminal window"
+})
+
+vim.keymap.set("t", "<esc>", "<C-\\><C-n>", {
   desc = "Close terminal window"
 })
 

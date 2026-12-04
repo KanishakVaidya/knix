@@ -28,6 +28,7 @@ vim.keymap.set("n", "<leader>/", FzfLua.live_grep, { desc = "Search project (rip
 
 -- [f] File
 vim.keymap.set('n', '<leader>ff', function() require('fzf-lua-explorer').explorer({ cwd = vim.fn.expand("%:p:h") }) end, { desc = 'find files' })
+vim.keymap.set('n', '<leader>fF', FzfLua.files, { desc = 'Search all files from root' })
 vim.keymap.set('n', '<leader>fr', FzfLua.oldfiles, { desc = 'recent files' })
 vim.keymap.set( 'n', '<leader>fp', function() FzfLua.files({ cwd = vim.fn.expand("~/.config/nvim")}) end, { desc = "Open private config" })
 vim.keymap.set('n', '<leader>fR', ":saveas ", { desc = "Rename/copy file" })
@@ -37,6 +38,9 @@ end, { desc = "Delete this file" })
 
 -- [b] Buffer
 vim.keymap.set('n', '<leader>bb', FzfLua.buffers, { desc = "Switch buffer" })
+
+-- [t] Tabs
+vim.keymap.set('n', '<leader>tt', FzfLua.tabs, { desc = "Switch tabs" })
 
 -- [g] Git (Magit style)
 -- vim.keymap.set('n', "<leader>gg", ":Neogit<cr>", desc = "Neogit status (Magit)" },
