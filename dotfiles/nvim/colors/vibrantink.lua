@@ -13,15 +13,15 @@ vim.o.termguicolors = true
 -- Palette
 local colors = {
   fg = '#ffffff',
-  bg = '#000000',
+  bg = '#0e0e0e',
   
   fg1 = '#f0f0f0',
-  bg1 = '#101010',
+  bg1 = '#202020',
 
   grey = '#878787',
   lightgrey = '#e5e5e5',
 
-  orange = '#cc7832',
+  orange = '#dd8943',
   lime = '#ccff04',
   gold = '#ffc66d',
   blue = '#8da6ce',
@@ -72,12 +72,10 @@ hi("Define" , { fg = colors.orange })
 hi("Macro" , { fg = colors.orange })
 hi("PreCondit" , { fg = colors.orange })
 
-
 hi("Type", { fg = colors.blue })
 hi("StorageClass", { fg = colors.blue })
-hi("Structure", { fg = colors.blue })
+hi("Structure", { fg = colors.fg })
 hi("Typedef", { fg = colors.blue })
-
 
 hi("Special", { fg = colors.fg })
 hi("SpecialChar", { fg = colors.cyan })
