@@ -20,7 +20,7 @@ require('fzf-lua-explorer').setup({
 })
 
 -- Top-level Doom shortcuts
-vim.keymap.set('n', '<leader><leader>', FzfLua.builtin, { desc = '[S]earch [C]ommands' })
+vim.keymap.set('n', '<leader><leader>', FzfLua.commands, { desc = '[S]earch [C]ommands' })
 vim.keymap.set("n", "<leader>.", function() require('fzf-lua-explorer').explorer({ cwd = vim.fn.expand("%:p:h") }) end, { desc = "Browse files from here" })
 vim.keymap.set("n", "<leader>,", FzfLua.buffers, { desc = "Switch buffer" })
 vim.keymap.set("n", "<leader>/", FzfLua.live_grep, { desc = "Search project (ripgrep)" })
