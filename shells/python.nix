@@ -55,5 +55,9 @@ pkgs.mkShell {
     echo "Python dev shell"
     echo "Python: $(python --version)"
     echo "uv: $(uv --version)"
+
+    if [ -f ".venv/bin/activate" ]; then
+      source .venv/bin/activate
+    fi
   '';
 }
