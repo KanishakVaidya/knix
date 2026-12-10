@@ -88,3 +88,13 @@ hi("Todo", { fg = colors.bg, bg = colors.yellow, bold=true })
 hi("Added", { fg = colors.green})
 hi("Changed", { fg = colors.cyan })
 hi("Removed", { fg = colors.red })
+
+-- Indent mini indents
+hi("IndentLine", { fg = colors.bg1 })
+hi("IndentLineCurrent", { fg = colors.grey })
+
+-- Markdown
+hi("@markup.heading.1.markdown", { fg = colors.orange, bold = true })
+hi("@markup.heading.2.markdown", { fg = colors.gold, bold = true })
+hi("@markup.heading.3.markdown", { fg = colors.yellow, bold = true })
+hi("@markup.heading.4.markdown", { fg = colors.lime, bold = true })
