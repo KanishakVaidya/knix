@@ -25,6 +25,10 @@
       "rev": "cf6fc9473bba1d332eda9887855ea29ed9b37701",
       "src": "https://github.com/nvimdev/lspsaga.nvim"
     },
+    "markdown-table-mode.nvim": {
+      "rev": "140a33116828786ac0203bfc9f7a41ea49f41839",
+      "src": "https://github.com/Kicamon/markdown-table-mode.nvim"
+    },
     "mini.pairs": {
       "rev": "eea81afc1b4de898de9bb310c2225f9225fd42b9",
       "src": "https://github.com/nvim-mini/mini.pairs"
