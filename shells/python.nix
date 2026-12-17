@@ -35,6 +35,7 @@ pkgs.mkShell {
     libffi
 
     git
+    tmux
   ];
 
   shellHook = ''
@@ -59,5 +60,9 @@ pkgs.mkShell {
     if [ -f ".venv/bin/activate" ]; then
       source .venv/bin/activate
     fi
+
+    # if [ -z $TMUX ]; then
+    #   exec tmux new-session -A -s "''${PWD##*/}"
+    # fi
   '';
 }
