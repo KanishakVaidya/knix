@@ -43,6 +43,11 @@ require('blink.cmp').setup({
   cmdline = { enabled = false },
 
   fuzzy = {
-    implementation = "prefer_rust_with_warning"
+    implementation = "prefer_rust_with_warning",
+    sorts = {       -- Check https://cmp.saghen.dev/configuration/fuzzy.html#sorting
+      'score',      -- Primary sort: by fuzzy matching score 
+      'sort_text',  -- Secondary sort: by sortText field if scores are equal
+      'label',      -- Tertiary sort: by label if still tied
+    }
   }
 })
