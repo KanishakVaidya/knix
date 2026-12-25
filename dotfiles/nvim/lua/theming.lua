@@ -2,7 +2,7 @@ vim.pack.add({
   "https://github.com/tomasiser/vim-code-dark",
   "https://github.com/itchyny/lightline.vim",
 
-  "https://github.com/nvimdev/indentmini.nvim"
+  -- "https://github.com/nvimdev/indentmini.nvim"
 })
 
 
@@ -30,7 +30,7 @@ vim.g.showmode = false
 
 --]]
 
-require("indentmini").setup({
-  key = '<F5>',
-  minlevel = 2
-})
+-- require("indentmini").setup({
+--   key = '<F5>',
+--   minlevel = 2
+-- })
